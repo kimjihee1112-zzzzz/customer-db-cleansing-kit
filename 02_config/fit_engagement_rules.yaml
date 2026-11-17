@@ -1,0 +1,30 @@
+# Fit(적합도) × Engagement(관심도) 신호 (설계서 3.3.1)
+# - 한 축 안의 신호는 OR 결합: 하나라도 '고'면 그 축은 '고'
+# - 신호가 전혀 없으면 두 축 모두 '저' → 잠재고객C급
+# - 임계값은 서브에이전트(.claude/agents/signal-threshold-researcher)가 실제 값 분포로 초안을 내고 사람이 확정한다
+#
+# 신호 형식:
+#   high_if_values:   [정확히 일치하는 값들]
+#   high_if_keywords: [포함되면 '고'인 키워드들]
+#   high_if: "설명"    — 코드가 계산하는 파생 조건(_cond_<field>). 현재 제공: 참석이력
+#   enabled: false    — 값 체계가 불명확해 보류 중인 신호
+#   label: "..."      — 근거(fit_evidence/engagement_evidence)에 표시할 이름 (생략 시 field)
+
+status: DRAFT   # 사람 검토 후 CONFIRMED
+
+fit_signals:
+  - field: industry_raw
+    label: 산업영역
+    high_if_values: ["바이오", "제약", "공공"]
+    notes: "샘플 기준 예시 — 자사 제품이 잘 맞는 산업으로 바꾸세요"
+  - field: title
+    label: 임원급
+    high_if_values: ["대표이사", "사장", "부사장", "전무", "상무", "이사", "본부장", "소장", "센터장"]
+  - field: decision_authority_raw
+    label: 구매결정권한
+    high_if_values: ["최종결정자", "중간결정자"]
+
+engagement_signals:
+  - field: 참석이력
+    label: 행사참석
+    high_if: "attendance_*_raw 중 하나라도 참석이거나, event_label 시트(전시회 등)에 있는 사람"

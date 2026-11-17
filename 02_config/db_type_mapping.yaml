@@ -1,0 +1,52 @@
+# DB_type 판정 규칙 (설계서 3.3)
+
+status: CONFIRMED
+
+# Fit × Engagement 2x2 → 잠재고객 등급
+mapping:
+  - {fit: 고, engagement: 고, db_type: 잠재고객A급}
+  - {fit: 고, engagement: 저, db_type: 잠재고객B급}
+  - {fit: 저, engagement: 고, db_type: 잠재고객B급}
+  - {fit: 저, engagement: 저, db_type: 잠재고객C급}
+no_signal_default: 잠재고객C급   # 신호가 하나도 없으면 C급 (QA에서 비율 별도 집계)
+
+# 1) 원본 분류값이 '고객'을 가리키면 Fit×Engagement 없이 즉시 고객티어
+customer_tier_source:
+  field: customer_category_raw
+  tier_if_values: ["고객사", "고객"]
+
+# 2) (선택) 계약 실적이 있는 회사 리스트 — company_name_norm(정규화값)과 완전일치하면 고객티어.
+#    분류 컬럼이 없는 원본일 때 유용. 비슷하지만 완전일치 안 되는 이름은 05_review/에 후보로만 남는다.
+customer_tier_company_list:
+  match_field: company_name_norm
+  exact_match_companies: []        # 예: ["한빛화학", "미르소재"]
+  reviewed_non_matches: []         # 사람이 '별개 회사'로 확인한 후보 — {candidate: "...", reason: "..."}
+
+# 3) 등급 체계 밖 분류 — 원본 분류값을 그대로 db_type으로 쓰고 master_DB 시트가 아닌 자기 시트에만 둔다
+category_routing:
+  field: customer_category_raw
+  values: [협력사, 경쟁사, 기타]
+category_only: [협력사, 경쟁사, 기타]
+
+# 메모에 이직이 '확정'된 레코드는 휴지통으로 (제외 키워드가 같이 있으면 유지: 예) 이직예정)
+job_change_trash:
+  enabled: true
+  memo_keyword: "이직"
+  exclude_if_contains: ["예정"]
+
+# 담당자가 직접 분류한 추가분(ingest_addition.py)의 '고객사 분류' 값 → db_type
+manual_classification_map:
+  고객: 고객티어
+  고객사: 고객티어
+  A급: 잠재고객A급
+  B급: 잠재고객B급
+  C급: 잠재고객C급
+  잠재고객A: 잠재고객A급
+  잠재고객B: 잠재고객B급
+  잠재고객C: 잠재고객C급
+  잠재고객A급: 잠재고객A급
+  잠재고객B급: 잠재고객B급
+  잠재고객C급: 잠재고객C급
+  협력사: 협력사
+  경쟁사: 경쟁사
+  기타: 기타

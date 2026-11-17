@@ -1,0 +1,6 @@
+# 이메일 발송 DB에서 뺄 주소 (export_email_blast.py --exclude-list)
+# 예: 이미 행사에 등록한 사람에게 등록 안내 메일을 다시 보내지 않을 때
+# 뉴스레터 수신거부 목록(08_newsletter/뉴스레터_수신거부.csv)은 이 옵션과 상관없이 항상 제외된다.
+
+emails: []
+#  - someone@example.com

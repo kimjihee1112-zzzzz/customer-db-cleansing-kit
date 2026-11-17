@@ -1,0 +1,23 @@
+# 행사 등록/참석 반영 규칙 (apply_event.py)
+# 분류(고객티어/협력사/경쟁사/기타)는 바꾸지 않고, 잠재고객만 단계별 승급표에 따라 한 단계 올린다.
+# 명단에 처음 나온 잠재고객은 C급에서 출발해 같은 승급표를 적용한다.
+
+status: CONFIRMED
+
+stages:
+  등록:
+    value: 등록                       # event_<행사>_등록 컬럼에 들어갈 값
+    upgrade: {잠재고객C급: 잠재고객B급}
+  참석:
+    value: 참석
+    require_attendance_flag: true     # 명단에 참석여부 컬럼이 있으면 attended_values인 행만 반영
+    upgrade: {잠재고객C급: 잠재고객B급, 잠재고객B급: 잠재고객A급}
+
+attended_values: ["참석", "O", "Y", "o", "y"]
+
+# 명단에 처음 나온 사람의 회사에 이미 고객티어 담당자가 있으면 고객티어로 분류
+inherit_customer_tier_from_company: true
+
+# 자동 매칭이 놓친 동일인을 사람이 직접 연결 (영문 이름으로 등록, 바뀐 사명으로 등록 등)
+manual_matches: []
+#  - {name: "Gildong Hong", company: "HANBIT", customer_key: "CUS-XXXXXXXXXX"}

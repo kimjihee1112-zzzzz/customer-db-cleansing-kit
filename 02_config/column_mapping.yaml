@@ -1,0 +1,49 @@
+# 원본 컬럼 → 표준 스키마 매핑 (설계서 3.1)
+# 원본 파일을 받으면 가장 먼저 이 파일을 실제 헤더에 맞춘다.
+# 확인: python 03_scripts/run_pipeline.py --stage config-check  (시트별 헤더 일치 여부 출력)
+
+status: EXAMPLE   # 샘플 데이터(samples/sample_고객DB.xlsx) 기준 예시. 실제 원본에 맞게 고친 뒤 CONFIRMED로
+
+customer_key_prefix: CUS   # customer_key 앞머리 (예: CUS-1A2B3C4D5E)
+
+source:
+  # 00_source/에서 원본을 찾는 패턴(위에서부터 시도). 후보가 2개 이상이면 자동 선택하지 않고 멈춘다.
+  file_patterns: ["*고객DB*.xlsx", "*.xlsx"]
+
+  sheets:
+    # 시트가 여러 개면 시트 간 동일인을 찾아 병합한다(sheet_merge_rules.yaml).
+    고객명단:
+      header_row: 1            # 헤더가 있는 행 번호(1부터). 1행이 안내문이면 2
+      split_name: false        # 이름 칸에 '이름 직함 회사'가 섞여 있으면 true
+      drop_columns: []         # 쓰지 않는 컬럼(전량 결측, 파생 컬럼 등)
+      columns:
+        # 표준 필드: "원본 헤더"
+        no_raw: "No."                     # 원본 일련번호는 신뢰하지 않고 customer_key를 새로 채번
+        customer_category_raw: "고객분류"   # 고객사/잠재고객/협력사/경쟁사/기타 → db_type_mapping.yaml 라우팅
+        industry_raw: "산업영역"
+        company_name_raw: "회사명"
+        name_raw: "담당자"
+        title_raw: "직함"
+        department_raw: "부서명"
+        mobile_phone_raw: "휴대폰"
+        email_raw: "이메일"
+        work_phone_raw: "회사전화"
+        card_registered_date_raw: "명함등록일"
+        memo_raw: "비고"
+        # 행사 참석 컬럼: attendance_<아무이름>_raw 로 매핑하면 자동 인식된다(코드 수정 불필요).
+        #   값이 O/Y/참석 등이면 event_<원본 헤더(공백 제거)> = "참가" 컬럼이 생기고 Engagement '고' 신호가 된다.
+        #   헤더는 "YYYY-MM-DD_행사명" 형식을 권장(이벤트 컬럼이 날짜순으로 정렬됨).
+        attendance_eventA_raw: "2025-05-20_eventA 참석"
+        attendance_eventB_raw: "2025-10-15_eventB 참석"
+
+    전시회방문자:
+      header_row: 1
+      split_name: true                     # '홍길동 부장 한빛화학' → 이름/직함/부서 분리
+      event_label: "2025-11-05_eventC"   # 이 시트에 있는 사람 전원 = 이 행사 참가자
+      columns:
+        name_raw: "이름"
+        company_name_raw: "소속"
+        mobile_phone_raw: "핸드폰"
+        email_raw: "이메일"
+        decision_authority_raw: "구매결정권한"   # fit_engagement_rules.yaml의 Fit 신호로 사용
+        memo_raw: "비고"

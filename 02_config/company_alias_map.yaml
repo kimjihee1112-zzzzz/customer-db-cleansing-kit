@@ -1,0 +1,21 @@
+# 회사명 통일 (설계서 3.2 "회사명" 2차 규칙)
+# - 표기만 다른 것((주)/공백/하이픈/Co., Ltd.)은 코드가 자동으로 같게 본다.
+# - 문자 자체가 다른 것(영문/국문/줄임말/옛 사명)은 여기 등록된 것만 통일한다. 스크립트가 임의로 추가하지 않는다.
+# - canonical은 '현재 공식 명칭' 기준. 서브에이전트(.claude/agents/company-name-researcher)가 근거와 함께
+#   후보를 제시하고, 사람이 승인한 것만 등록한다. 별개 법인은 병합하지 않는다.
+# 등록 후 반영: python 03_scripts/apply_master_cleanup.py
+
+status: CONFIRMED
+
+approved_aliases:
+  - canonical: "한빛화학"
+    aliases: ["Hanbit Chemical", "한빛케미칼"]
+    approved_by: "담당자"
+    approved_date: "2026-01-01"
+    evidence: "샘플 예시 — 같은 법인의 영문 표기"
+
+# 사업장/공장/지사 표기는 회사명은 통일하고 company_site 컬럼으로 분리
+site_splits:
+  - match: "한빛화학(울산)"
+    company: "한빛화학"
+    site: "울산"

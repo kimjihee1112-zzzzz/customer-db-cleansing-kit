@@ -1,0 +1,18 @@
+# 이메일 교정 규칙 (설계서 Type B 2단계)
+
+status: DRAFT
+
+# 도메인 오탈자 → 자동 교정 (교정한 건은 review_reason에 남는다)
+domain_typo_map:
+  "exmaple.com": "example.com"   # 샘플 데이터용
+  "gmial.com": "gmail.com"
+  "gnail.com": "gmail.com"
+  "gmail.co": "gmail.com"
+  "naver.co": "naver.com"
+  "navercom": "naver.com"
+  "hotmial.com": "hotmail.com"
+  "nate.co": "nate.com"
+
+# 한 칸에 이메일이 여러 개면 첫 번째만 채택
+multi_email_delimiter:
+  delimiters: [";", ","]

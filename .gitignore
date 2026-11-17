@@ -1,0 +1,23 @@
+# 실제 고객 데이터는 커밋하지 않는다 (폴더 구조만 .gitkeep으로 유지)
+00_source/*
+01_backup/*
+04_output/*
+05_review/*
+06_logs/*
+07_trash/*
+08_newsletter/*
+!*/.gitkeep
+
+# 엑셀 임시파일
+~$*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

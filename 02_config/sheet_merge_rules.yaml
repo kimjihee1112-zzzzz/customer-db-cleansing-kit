@@ -1,0 +1,8 @@
+# 시트 간(그리고 시트 안) 동일인 매칭·병합 (설계서 3.4)
+# 1순위 이메일 완전일치, 2순위 휴대폰 완전일치 → 자동 병합
+# 3순위 이름+회사명 유사도 → 자동 병합하지 않고 05_review/동일인_후보_*.xlsx로 사람 확인
+
+status: CONFIRMED
+enabled: true
+similarity_threshold: 0.85                  # 3순위 후보로 올릴 최소 유사도 (이름 유사도 0.8 미만은 항상 0점)
+conflict_date_field: card_registered_date   # 값이 상충하면 이 날짜가 최신인 레코드 값을 채택

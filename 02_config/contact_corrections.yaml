@@ -1,0 +1,25 @@
+# 사람이 확인한 연락처 정정 (부재중 자동회신, 사명 변경 안내, 반송 메일 등)
+# raw 필드를 덮어쓰면 email_norm / company_name_norm 등은 코드가 다시 계산한다.
+# 반영: python 03_scripts/apply_master_cleanup.py (또는 다음 build_master.py)
+
+status: CONFIRMED
+
+corrections: []
+#  - customer_key: "CUS-XXXXXXXXXX"
+#    fields:
+#      company_name_raw: "새 사명"
+#      email_raw: "new.address@example.com"
+#    reason: "사명 변경 + 이메일 도메인 이관"
+
+# 반송 확인된 이메일 — email 공란 처리 + review (다른 연락처도 없으면 Type B 휴지통)
+bounced: []
+#  - customer_key: "CUS-XXXXXXXXXX"
+#    reason: "뉴스레터 반송(user unknown)"
+
+# 원본에 없는 사람을 수동으로 추가 (build_master.py 실행 시 편입)
+new_records: []
+#  - name_raw: "홍길동"
+#    company_name_raw: "가람식품"
+#    email_raw: "hong@garam-food.example"
+#    mobile_phone_raw: "010-0000-9999"
+#    reason: "전화 문의로 확보"

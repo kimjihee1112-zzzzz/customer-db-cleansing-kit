@@ -1,0 +1,27 @@
+# 사람이 승인한 개별 DB_type 조정 / 폐기 (Fit×Engagement 자동판정과 별개)
+# 스크립트가 임의로 채우지 않는다 — 영업·현업 담당자 확인 결과만 누적한다.
+# 반영: 다음 build_master.py 실행 시 자동 적용, 또는 python 03_scripts/apply_master_cleanup.py
+
+status: CONFIRMED
+
+common:                       # 항목에 approved_by/approved_date/reason이 없으면 이 값을 쓴다
+  approved_by: "담당자"
+  approved_date: "2026-01-01"
+
+# 개인 단위 조정 (customer_key 기준)
+promotions: []
+#  - customer_key: "CUS-XXXXXXXXXX"
+#    name: "홍길동"            # 사람이 읽기 위한 메모 (매칭에는 customer_key만 사용)
+#    target_db_type: "잠재고객A급"
+#    reason: "영업담당자 의견 — 도입 검토 중"
+
+# 회사 단위 조정 (company_name_norm 기준 — 그 회사 담당자 전원, 이후 새로 들어오는 사람 포함)
+company_promotions: []
+#  - company: "새솔바이오"
+#    target_db_type: "잠재고객A급"
+#    reason: "전략 고객사 지정"
+
+# 연락처가 있어도 폐기 (휴지통으로 이동, 원본 스냅샷 보존)
+manual_trash: []
+#  - customer_key: "CUS-XXXXXXXXXX"
+#    reason: "퇴사 확인"

@@ -1,0 +1,7 @@
+# QA 기준값 (설계서 9절, qa_check.py)
+
+status: CONFIRMED
+mobile_phone_format_min_pct: 98     # 휴대폰 010-XXXX-XXXX 형식 준수율 하한
+email_regex_pass_min_pct: 100       # email_norm 정규식 통과율 하한
+duplicate_email_max: 5              # 이메일 중복 허용 건수(공용 메일 등)
+no_signal_c_max_pct: 100            # 잠재고객 중 '근거 신호 없이 C급' 비율 상한 (신호 정비 후 낮추기)
